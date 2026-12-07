@@ -171,11 +171,22 @@ export const ENDPOINTS: EndpointTable = {
     (urls, p, v) => `${entityRoot(urls, p.entityType, v)}/move/multiple/${p.targetId}`,
   ),
   // The rendering route, not the generic entity file upload: it stores the raw image and renders
-  // it (v5 also fills in block instances).
+  // it. v5 removed it (platform #55): there a process image is staged and saved with a change set.
   processImageUpload: {
     method: 'PUT',
     v4: (urls, p) => `${urls.structure}/processimagerender/upload/${p.id}`,
-    v5: (urls, p) => `${urls.structure}/process-image-rendering/upload/${p.id}`,
+    v5: null,
+  },
+  // Answers the file id to save and the block warnings the save will have.
+  processImageStage: {
+    method: 'POST',
+    v4: null,
+    v5: (urls) => `${urls.structure}/process-image-rendering/staged-images`,
+  },
+  entityChangeSet: {
+    method: 'POST',
+    v4: null,
+    v5: (urls, p) => `${entityRoot(urls, p.entityType, 'v5')}/change-sets`,
   },
   // The uploaded SVG (`ImageFile`), not the rendered one. v4 only has the generic entity file
   // download; v5 stores the upload with block instances filled in.

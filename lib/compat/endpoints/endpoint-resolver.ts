@@ -55,8 +55,12 @@ export interface EndpointParams {
   entityMove: { entityType: EntityType; sourceId: string; targetId: string };
   /** Move many entities into a group (PUT, body `string[]`). */
   entityMoveMultiple: { entityType: EntityType; targetId: string };
-  /** Multipart process image upload, form field `file`. */
+  /** v4 only: multipart process image upload, form field `file`. v5 stages and saves with a change set. */
   processImageUpload: { id: string };
+  /** v5 only: stages a process image, multipart form fields `file` and `groupId`. */
+  processImageStage: {};
+  /** v5 only: saves an entity with its sub-entities and staged files, body `{Root, Children, Deletes}`. */
+  entityChangeSet: { entityType: EntityType };
   /** The uploaded, unrendered process image file. */
   processImageFile: { id: string };
   /** Rendered process image, body `{Basetag}`. */

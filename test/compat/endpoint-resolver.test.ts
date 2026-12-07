@@ -118,15 +118,27 @@ describe('entity endpoints', () => {
     });
   });
 
-  it('uploads process images through the rendering route', () => {
+  it('uploads process images through the rendering route on v4 only', () => {
     expect(v4({ name: 'processImageUpload', id: 'p1' })).toEqual({
       url: 'https://host/api/structure/processimagerender/upload/p1',
       method: 'PUT',
     });
-    expect(v5({ name: 'processImageUpload', id: 'p1' })).toEqual({
-      url: 'https://host/api/v1/structure/process-image-rendering/upload/p1',
-      method: 'PUT',
+    expect(() => v5({ name: 'processImageUpload', id: 'p1' })).toThrow(EndpointNotAvailableError);
+  });
+
+  it('stages process images and saves change sets on v5 only', () => {
+    expect(v5({ name: 'processImageStage' })).toEqual({
+      url: 'https://host/api/v1/structure/process-image-rendering/staged-images',
+      method: 'POST',
     });
+    expect(v5({ name: 'entityChangeSet', entityType: EntityType.ProcessImage })).toEqual({
+      url: 'https://host/api/v1/structure/process-images/change-sets',
+      method: 'POST',
+    });
+    expect(() => v4({ name: 'processImageStage' })).toThrow(EndpointNotAvailableError);
+    expect(() => v4({ name: 'entityChangeSet', entityType: EntityType.ProcessImage })).toThrow(
+      EndpointNotAvailableError,
+    );
   });
 
   it('downloads the uploaded process image through the native routes', () => {
@@ -317,12 +329,12 @@ describe('driver and live endpoints', () => {
 });
 
 describe('endpoint table', () => {
-  it('has a v5 builder for every endpoint and a v4 builder for every non-additive one', () => {
-    for (const name of Object.keys(ENDPOINTS) as (keyof typeof ENDPOINTS)[]) {
-      expect(ENDPOINTS[name].v5, name).toBeTypeOf('function');
-    }
+  it('lists every endpoint missing on one version', () => {
+    const v5Missing = Object.keys(ENDPOINTS).filter((name) => ENDPOINTS[name as keyof typeof ENDPOINTS].v5 === null);
+    expect(v5Missing).toEqual(['processImageUpload']);
     const v4Missing = Object.keys(ENDPOINTS).filter((name) => ENDPOINTS[name as keyof typeof ENDPOINTS].v4 === null);
     expect(v4Missing.sort()).toEqual([
+      'entityChangeSet',
       'entityCount',
       'entityInfo',
       'processImageBlockById',
@@ -335,6 +347,7 @@ describe('endpoint table', () => {
       'processImageBlockRevision',
       'processImageBlockUsages',
       'processImageBlocks',
+      'processImageStage',
     ]);
   });
 
