@@ -336,6 +336,14 @@ export const ENDPOINTS: EndpointTable = {
     v5: (urls, p) => `${urls.reporting}/reports/${p.templateId}/settings`,
   },
 
+  // v4 keeps the controller name, v5 the kebab-plural route; a `/event` service path still
+  // reaches v5 through the event service's catch-all rewrite.
+  enteredEventCount: {
+    method: 'GET',
+    v4: (urls) => `${urls.event}/EnteredEvent/count`,
+    v5: (urls) => `${urls.event}/entered-events/count`,
+  },
+
   // SignalR hub, not an HTTP endpoint: `hub` -> `values`. `Services.Live` has no `/v1` yet, so
   // the URL still resolves through the live service's catch-all rewrite; keep reading the path
   // from config.

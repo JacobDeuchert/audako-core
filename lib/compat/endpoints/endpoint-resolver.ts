@@ -17,6 +17,7 @@ export interface ServiceUrls {
   driver: string;
   live: string;
   reporting: string;
+  event: string;
 }
 
 /** Builds the per-service base URLs from an `HttpConfig`. */
@@ -30,6 +31,7 @@ export function getServiceUrls(httpConfig: HttpConfig): ServiceUrls {
     driver: `${base}${services?.Driver || ''}`,
     live: `${base}${services?.Live || ''}`,
     reporting: `${base}${services?.Reporting || ''}`,
+    event: `${base}${services?.Event || ''}`,
   };
 }
 
@@ -120,6 +122,8 @@ export interface EndpointParams {
   driverBrowseConnection: { dataConnectionId: string };
   /** Settings a report template's script declares. */
   reportTemplateSettings: { templateId: string };
+  /** `GET .../count?$filter=` with a JSON filter, answers a bare number. */
+  enteredEventCount: {};
   /** SignalR hub URL. v4: `{live}/hub`. v5: `{live}/values`. Not an HTTP endpoint. */
   liveHub: {};
 }

@@ -13,6 +13,7 @@ const v4Config = {
     Driver: '/driver',
     Live: '/live',
     Reporting: '/reporting',
+    Event: '/event',
   },
   Authentication: null,
 } as unknown as HttpConfig;
@@ -25,6 +26,7 @@ const v5Config = {
     Driver: '/v1/driver',
     Live: '/live',
     Reporting: '/v1/reporting',
+    Event: '/v1/event',
   },
   Authentication: null,
 } as unknown as HttpConfig;
@@ -41,6 +43,7 @@ describe('getServiceUrls', () => {
       driver: 'https://host/api/v1/driver',
       live: 'https://host/api/live',
       reporting: 'https://host/api/v1/reporting',
+      event: 'https://host/api/v1/event',
     });
   });
 
@@ -325,6 +328,19 @@ describe('driver and live endpoints', () => {
     expect(v4({ name: 'liveHub' }).url).toBe('https://host/api/live/hub');
     expect(v5({ name: 'liveHub' }).url).toBe('https://host/api/live/values');
     expect(v5({ name: 'liveHub' }).method).toBeUndefined();
+  });
+});
+
+describe('event endpoints', () => {
+  it('counts entered events on the controller route on v4 and the kebab route on v5', () => {
+    expect(v4({ name: 'enteredEventCount' })).toEqual({
+      url: 'https://host/api/event/EnteredEvent/count',
+      method: 'GET',
+    });
+    expect(v5({ name: 'enteredEventCount' })).toEqual({
+      url: 'https://host/api/v1/event/entered-events/count',
+      method: 'GET',
+    });
   });
 });
 

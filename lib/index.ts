@@ -107,6 +107,7 @@ export * from './services/entity-http.service.js';
 export { TenantHttpService, tenantViewFromWire } from './services/tenant-http.service.js';
 export { EntityNameService } from './services/entity-name.service.js';
 export { UserProfileHttpService } from './services/user-profile-http.service.js';
+export { EventHttpService } from './services/event-http.service.js';
 export { ProcessImageHttpService } from './services/process-image-http.service.js';
 export { ProcessImageBlockHttpService } from './services/process-image-block-http.service.js';
 export { ReportHttpService } from './services/report-http.service.js';

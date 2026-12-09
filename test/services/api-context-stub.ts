@@ -12,6 +12,7 @@ export const V4_CONFIG = {
     Driver: '/driver',
     Live: '/live',
     Reporting: '/reporting',
+    Event: '/event',
   },
   Authentication: null,
 } as unknown as HttpConfig;
@@ -25,6 +26,7 @@ export const V5_CONFIG = {
     Driver: '/v1/driver',
     Live: '/live',
     Reporting: '/v1/reporting',
+    Event: '/v1/event',
   },
   Authentication: null,
 } as unknown as HttpConfig;
