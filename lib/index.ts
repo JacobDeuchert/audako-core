@@ -47,6 +47,7 @@ export { EntityUtils, ObjectKey } from './utils/entity-utils.js';
 export { ObjectUtils } from './utils/object-utils.js';
 export * from './utils/global-utils.js';
 export { AsyncValue, getAsyncValueAsPromise } from './utils/async-value-utils.js';
+export { sprintf, vsprintf } from './utils/sprintf.js';
 
 // Dashboard widget configuration model exports
 export * from './models/widgets/shared.js';
