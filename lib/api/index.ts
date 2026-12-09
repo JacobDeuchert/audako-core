@@ -50,3 +50,4 @@ export {
   RequestOptions,
   requestHttpConfig,
 } from './api-context.js';
+export { AccessTokenClaims, decodeAccessToken } from './access-token.js';
