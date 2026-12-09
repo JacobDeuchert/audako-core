@@ -43,4 +43,10 @@ export {
   UnsupportedApiVersionError,
   parseApiError,
 } from './errors.js';
-export { ApiContext, ApiContextOptions, RequestOptions, requestHttpConfig } from './api-context.js';
+export {
+  ApiContext,
+  ApiContextOptions,
+  RequestHttpConfigOptions,
+  RequestOptions,
+  requestHttpConfig,
+} from './api-context.js';

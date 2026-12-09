@@ -1,6 +1,6 @@
 import { AxiosAdapter, InternalAxiosRequestConfig } from 'axios';
 import { describe, expect, it } from 'vitest';
-import { ApiContext } from '../../lib/api/api-context.js';
+import { ApiContext, requestHttpConfig } from '../../lib/api/api-context.js';
 import { V5_VERSION_PATH } from '../../lib/api/version-detection.js';
 import { HttpConfig } from '../../lib/models/http-config.model.js';
 
@@ -38,6 +38,20 @@ describe('ApiContext adapter', () => {
 
     expect(info.platformVersion).toBe('5.1.0');
     expect(requests[0].url).toBe(`https://host${V5_VERSION_PATH}`);
+  });
+});
+
+describe('requestHttpConfig', () => {
+  it('loads the config through the adapter, without a token', async () => {
+    const config = { Services: { BaseUri: 'https://host/api' }, Authentication: null };
+    // a native transport answers with the raw body, axios parses it
+    const { adapter, requests } = recordingAdapter(JSON.stringify(config));
+
+    const loaded = await requestHttpConfig('https://host', { adapter });
+
+    expect(loaded).toEqual(config);
+    expect(requests[0].url).toBe('https://host/assets/conf/application.config');
+    expect(requests[0].headers.has('Authorization')).toBe(false);
   });
 });
 

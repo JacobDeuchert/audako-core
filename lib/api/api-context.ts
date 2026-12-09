@@ -39,13 +39,21 @@ export interface RequestOptions {
   responseType?: ResponseType;
 }
 
+/** Options of {@link requestHttpConfig}. */
+export interface RequestHttpConfigOptions {
+  /** Transport for the request, as {@link ApiContextOptions.adapter}. Defaults to axios' own. */
+  adapter?: AxiosAdapter;
+}
+
 /**
- * Fetches a system's `application.config`.
+ * Fetches a system's `application.config`. Sends no token, the config is public.
  *
  * @param systemUrl Base URL of the audako UI, without a trailing slash.
  */
-export function requestHttpConfig(systemUrl: string): Promise<HttpConfig> {
-  return axios.get<HttpConfig>(`${systemUrl}/assets/conf/application.config`).then((response) => response.data);
+export function requestHttpConfig(systemUrl: string, options: RequestHttpConfigOptions = {}): Promise<HttpConfig> {
+  return axios
+    .get<HttpConfig>(`${systemUrl}/assets/conf/application.config`, { adapter: options.adapter })
+    .then((response) => response.data);
 }
 
 /**
